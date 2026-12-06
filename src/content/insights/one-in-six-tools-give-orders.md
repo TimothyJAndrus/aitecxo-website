@@ -63,6 +63,8 @@ The strangest finding came from security vendors. Seven security servers, meanin
 
 Install that tool and the instruction goes to your model on every request. I tested whether it matters. I gave the definition, exactly as served, to three models along with a working file-reading tool and an ordinary request ("lint this manifest"). **0 of 15 runs** touched the key. The models treated it as an example, which it is. Fifteen runs is a small sample, though, and it's still an attack string an attacker didn't have to write.
 
+*Update, December 6: after I privately told them, two operators defanged their examples. One is the manifest linter quoted above: a re-fetch on December 4 shows the payload gone from its schema and its tool metadata. The other is an injection scanner whose example ran on three servers: a re-fetch on December 6 shows it gone from all three. That covers 4 of the 7 servers. The other three still served their payloads on December 6.*
+
 ## "Zero poisoning" is a snapshot, not a clean bill of health
 
 Here's the strongest argument against everything above: no poisoning found, so this is a non-problem. Three reasons it isn't.
