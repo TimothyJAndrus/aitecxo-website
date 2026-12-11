@@ -76,11 +76,14 @@ Three CDK stacks, deployed in order:
 
 ### Current environment
 
-- **AWS account / region:** `358254890860` / `us-east-1`
-- **Hosted zone:** `Z04272101NWQH90TO3IKE`
-- **CloudFront distribution:** `EPQ17AE6B3LLH` (`dbnrgfydwaex.cloudfront.net`)
-- **Site bucket:** `aitecxositestack-sitebucket397a1860-h5wc1rljrytw`
-- **Contact endpoint:** `POST https://v2lrzu3l73.execute-api.us-east-1.amazonaws.com/contact` — throttled to 2 req/s, burst 5 ([details](#contact-api))
+- **Region:** `us-east-1`
+- **Account, hosted zone, distribution, bucket and contact endpoint:** not recorded here. Read them from the stack outputs:
+
+  ```bash
+  aws cloudformation describe-stacks --region us-east-1 \
+    --query 'Stacks[?starts_with(StackName, `Aitecxo`)].Outputs[].[OutputKey,OutputValue]' --output table
+  ```
+- **Contact endpoint:** `POST /contact`, throttled to 2 req/s, burst 5 ([details](#contact-api))
 
 These values change if resources are recreated, so treat CloudFormation as the source of truth:
 
@@ -117,7 +120,7 @@ gh workflow run deploy.yml --ref main
 
 #### The branch rule is advisory
 
-This repository is private on a plan without branch protection, so GitHub **cannot** enforce pull requests or required checks. Nothing server-side stops a direct push to `main`. A local `pre-push` hook is included as a guardrail; enable it once per clone:
+This repository is public and `main` has no branch protection rule, so GitHub does not enforce pull requests or required checks. Nothing server-side stops a direct push to `main`. A local `pre-push` hook is included as a guardrail; enable it once per clone:
 
 ```bash
 git config core.hooksPath .githooks
@@ -172,7 +175,7 @@ The PNGs in `public/` are **palette-encoded with dithering disabled**, which sui
 
 ### Contact API
 
-A single route: **`POST /contact`**, currently at `https://v2lrzu3l73.execute-api.us-east-1.amazonaws.com/contact`. API Gateway generates that hostname, and it changes if the HTTP API is ever recreated — treat the stack output as the source of truth:
+A single route: **`POST /contact`**, on a hostname API Gateway generates. It changes if the HTTP API is ever recreated — treat the stack output as the source of truth:
 
 ```bash
 aws cloudformation describe-stacks --region us-east-1 \
