@@ -1,0 +1,51 @@
+# docs/diagrams/manifest.yaml
+# One entry per diagram. The file for an entry is docs/diagrams/<slug>.html.
+# `sources` lists the files where the depicted components, calls and settings are declared.
+# After checking a diagram against the code, run
+#   diagram_drift.py <repo> --mark-verified <slug>
+version: 1
+profile: aitecxo
+diagrams:
+  - slug: architecture
+    type: architecture
+    title: The site, the contact API and how changes reach them
+    purpose: Visitor, CloudFront and S3, the contact API through to SES, the hosted zone, and the GitHub Actions path into the AWS account.
+    sources:
+      - infra/bin/aitecxo.ts
+      - infra/lib/*.ts
+      - infra/lambda/contact/index.mjs
+      - src/components/ContactForm.astro
+      - .github/workflows/*.yml
+    verified_commit: "61468020e6fb"
+
+  - slug: sequence-deploy
+    type: sequence
+    title: From pull request to production
+    purpose: What ci.yml runs on a pull request and what deploy.yml runs on a push to main, step by step.
+    sources:
+      - .github/workflows/ci.yml
+      - .github/workflows/deploy.yml
+      - infra/lib/site-stack.ts
+      - infra/lib/contact-api-stack.ts
+      - src/content.config.ts
+    verified_commit: "61468020e6fb"
+
+  - slug: sequence-contact
+    type: sequence
+    title: A contact form submission
+    purpose: The form's own checks, POST /contact, the Lambda handler's checks, the SES send and the three responses.
+    sources:
+      - src/components/ContactForm.astro
+      - infra/lib/contact-api-stack.ts
+      - infra/lambda/contact/index.mjs
+    verified_commit: "61468020e6fb"
+
+  - slug: deployment
+    type: deployment
+    title: Three CDK stacks in us-east-1
+    purpose: Which stack owns which resource, the settings that matter on each, and the links that cross stacks.
+    sources:
+      - infra/bin/aitecxo.ts
+      - infra/lib/*.ts
+      - .github/workflows/deploy.yml
+    verified_commit: "61468020e6fb"
