@@ -16,6 +16,7 @@ diagrams:
       - infra/lambda/contact/index.mjs
       - src/components/ContactForm.astro
       - .github/workflows/*.yml
+    verified_commit: "61468020e6fb"
 
   - slug: sequence-deploy
     type: sequence
@@ -27,6 +28,7 @@ diagrams:
       - infra/lib/site-stack.ts
       - infra/lib/contact-api-stack.ts
       - src/content.config.ts
+    verified_commit: "61468020e6fb"
 
   - slug: sequence-contact
     type: sequence
@@ -36,6 +38,7 @@ diagrams:
       - src/components/ContactForm.astro
       - infra/lib/contact-api-stack.ts
       - infra/lambda/contact/index.mjs
+    verified_commit: "61468020e6fb"
 
   - slug: deployment
     type: deployment
@@ -45,3 +48,4 @@ diagrams:
       - infra/bin/aitecxo.ts
       - infra/lib/*.ts
       - .github/workflows/deploy.yml
+    verified_commit: "61468020e6fb"
