@@ -52,6 +52,12 @@ The contact form posts to the serverless endpoint defined by `PUBLIC_CONTACT_API
 
 Note that CORS on the deployed API only allows `https://aitecxo.com`, so browser posts from `localhost` are rejected. Leave `PUBLIC_CONTACT_API_URL` unset for local work (and rely on the `mailto:` fallback) unless you deliberately widen `allowOrigins`. See [Contact API](#contact-api) for the full request/response contract and rate limits.
 
+## Diagrams
+
+![Architecture: a visitor reaches the CloudFront distribution and the contact HTTP API; the distribution reads the private S3 bucket, the API invokes a Lambda function that sends through Amazon SES, and GitHub Actions publishes the build after a merge to main](docs/diagrams/architecture.png)
+
+More in [`docs/diagrams`](docs/diagrams/README.md): [from pull request to production](docs/diagrams/sequence-deploy.html), [a contact form submission](docs/diagrams/sequence-contact.html) and [the three CDK stacks](docs/diagrams/deployment.html). They are self-contained HTML files with a PNG beside each.
+
 ## Deployment architecture
 
 The site is fully static and served from S3 through CloudFront; the only dynamic piece is the serverless contact API. Everything is defined as code in [`infra/`](infra/) and deployed to **us-east-1** (required for CloudFront's ACM certificate).
