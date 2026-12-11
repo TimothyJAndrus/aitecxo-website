@@ -147,7 +147,7 @@ The trust policy in use accepts both formats, so it keeps working if GitHub chan
   "Statement": [{
     "Sid": "GitHubActionsOidcMainBranchOnly",
     "Effect": "Allow",
-    "Principal": { "Federated": "arn:aws:iam::358254890860:oidc-provider/token.actions.githubusercontent.com" },
+    "Principal": { "Federated": "arn:aws:iam::<ACCOUNT_ID>:oidc-provider/token.actions.githubusercontent.com" },
     "Action": "sts:AssumeRoleWithWebIdentity",
     "Condition": {
       "StringEquals": {
@@ -183,7 +183,7 @@ aws iam get-role-policy --role-name AitecxoWebsiteGitHubDeployRole \
 ### 7.4 Store the role ARN
 
 ```bash
-gh secret set AWS_DEPLOY_ROLE_ARN --body "arn:aws:iam::358254890860:role/AitecxoWebsiteGitHubDeployRole"
+gh secret set AWS_DEPLOY_ROLE_ARN --body "arn:aws:iam::<ACCOUNT_ID>:role/AitecxoWebsiteGitHubDeployRole"
 ```
 
 After that, `git push` to `main` deploys automatically.
