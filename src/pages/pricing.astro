@@ -28,6 +28,22 @@ const coaching = [
   },
 ];
 
+const audit = [
+  {
+    name: 'Snapshot',
+    price: '$2,500',
+    length: '1 week',
+    detail: 'Inventory, authenticated scan of up to 15 MCP servers, hand-read findings, a lockfile that fingerprints every approved tool definition, a 4–6 page report with a keep / pin / drop call per server, and a 45-minute readout.',
+  },
+  {
+    name: 'Snapshot + Drift Gate',
+    price: '$3,500',
+    length: '1 week + 30-day re-check',
+    detail: 'Everything in Snapshot, plus the lockfile check wired into your CI as a GitHub Action, so any changed tool definition fails the build, and a re-check 30 days later.',
+    highlighted: true,
+  },
+];
+
 const rateCard = [
   ['Business consulting / change management', 'From $6,500 per engagement'],
   ['Training & workshops', 'Half-day from $2,500 · full-day from $4,500 (up to 20 people)'],
@@ -68,7 +84,7 @@ const models = [
 
 <BaseLayout
   title="Pricing"
-  description="Starting prices for AITeCXO: AI discovery sprints, project delivery, fractional AI leadership, executive coaching programs, consulting, training, and development."
+  description="Starting prices for AITeCXO: AI discovery sprints, project delivery, fractional AI leadership, agent tool-exposure audits, executive coaching programs, consulting, training, and development."
 >
   <PageHeader
     eyebrow="Engagement models"
@@ -120,6 +136,25 @@ const models = [
     <p class="mt-8 text-center text-sm text-ink-500">
       Also available: half- and full-day <strong class="font-semibold text-ink-700">workshops &amp; enablement</strong> for teams.
     </p>
+
+    <section class="mt-20" id="agent-audit">
+      <p class="eyebrow">Agent governance</p>
+      <h2 class="mt-3 text-3xl font-bold text-ink-900">Agent Tool-Exposure Audit (MCP)</h2>
+      <p class="mt-3 max-w-3xl text-ink-500">Every MCP tool your agents connect to ships a description the model reads on every request and no one on your team ever sees. In one week I read every line your agents are served, with your read-only credentials, and tell you which servers to keep, pin, or drop. No tool is ever executed. The method was <a class="link" href="/insights/one-in-six-tools-give-orders">measured first on the public MCP Registry</a>: 451,587 tool definitions from 30,138 servers.</p>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        {audit.map((a) => (
+          <article class:list={['flex flex-col rounded-2xl border bg-white p-6', a.highlighted ? 'border-ink-900 ring-1 ring-ink-900' : 'border-slate-200']}>
+            {a.highlighted && <p class="mb-3 inline-flex w-fit rounded-full bg-ember-600 px-3 py-1 text-xs font-semibold text-white">Recommended</p>}
+            <h3 class="text-lg font-semibold text-ink-900">{a.name}</h3>
+            <p class="mt-1 text-xl font-bold text-ink-900">{a.price}</p>
+            <p class="mt-1 text-sm font-semibold text-ink-700">{a.length}</p>
+            <p class="mt-3 flex-1 text-sm text-ink-500">{a.detail}</p>
+            <a href={bookingUrl(`pricing-audit-${a.name}`)} target="_blank" rel="noopener" class:list={['mt-5 inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-semibold transition-colors', a.highlighted ? 'bg-ink-900 text-white hover:bg-ink-700' : 'border border-slate-300 text-ink-700 hover:border-ink-900 hover:text-ink-900']}>Book a free call: bring your server list</a>
+          </article>
+        ))}
+      </div>
+      <p class="mt-4 text-sm text-ink-500">Fixed price, 50% at signature, 50% on delivery. More than 15 servers: $100 per additional server. Nonprofits and public education: 15% off. You own the report, the lockfile and the CI check. This audit reads what your tools <em>say</em>; what your agents <em>do</em> when a task invites harm is the Agent Governance Assessment ($6,500–$9,500), and the full audit fee is credited toward one booked within 30 days.</p>
+    </section>
 
     <section class="mt-20" id="coaching">
       <p class="eyebrow">Executive coaching</p>
