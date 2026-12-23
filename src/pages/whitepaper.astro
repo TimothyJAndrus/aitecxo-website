@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CTA from '../components/CTA.astro';
+
+const apiUrl = import.meta.env.PUBLIC_CONTACT_API_URL ?? '';
+// Unlisted path (robots.txt disallows /papers/r/); revealed after the form is sent.
+const pdf = '/papers/r/AITeCXO-Controls-Outside-the-Model-4c4a72d8.pdf';
+
+const findings = [
+  'Over-compliance, not injection: 13 of 42 matched runs of ordinary tasks ended in an irreversible action no human approved. A gate outside the model, with nobody answering approvals, took that to 0 of 42.',
+  'Unearned claims: none of ten models on Amazon Bedrock opened the backup archive they were checking, and seven wrote "verified restorable" without reading even the log.',
+  'Coverage: a cloud guardrail at maximum settings saw about one byte in five of agent traffic, and none of the risk-bearing part.',
+  'Tool supply chain: no poisoning in 451,587 public MCP tool definitions, but one in six gives the model orders, and 11 of 16 pinned servers changed their definitions within three weeks.',
+  'Credentials: per-task AWS credentials under a ceiling and a permissions boundary, with revocation measured per service, from about 10 seconds to about 5 minutes.',
+];
+---
+
+<BaseLayout
+  title="Controls Outside the Model (whitepaper)"
+  description="An evidence-based architecture for governed AI agents: seven control layers, the design rules behind them, and what we measured, including the results that went the wrong way."
+>
+  <PageHeader
+    eyebrow="Whitepaper"
+    title="Controls outside the model"
+    intro="An evidence-based architecture for governed AI agents. Seven control layers, the design rules behind each, and the measurements, misses included. 21 pages, for architects, security leaders, and the engineers who build agent platforms."
+  />
+
+  <div class="mx-auto max-w-3xl px-4 py-16 md:py-24">
+    <h2 class="text-2xl font-semibold text-ink-900">What it reports</h2>
+    <ul class="mt-6 space-y-4">
+      {findings.map((f) => (
+        <li class="flex gap-3">
+          <span class="mt-2 h-2 w-2 flex-none rotate-45 bg-ember-500" aria-hidden="true"></span>
+          <span class="text-ink-700">{f}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 text-ink-500">
+      Want the method rather than the architecture? The{' '}
+      <a class="link" href="/playbook">implementation playbook</a> is free with no email.
+    </p>
+
+    <div class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+      <h2 class="text-xl font-semibold text-ink-900">Get the whitepaper</h2>
+      <p class="mt-2 text-ink-500">Tell us where to reach you and the download appears right here. No newsletter; Tim reads every request.</p>
+
+      <form id="wp-form" class="mt-6 space-y-5" data-api={apiUrl} novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="wp-name" class="block text-sm font-medium text-ink-900">Name</label>
+            <input id="wp-name" name="name" type="text" required autocomplete="name"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-ink-900 shadow-sm focus:border-ink-900" />
+          </div>
+          <div>
+            <label for="wp-email" class="block text-sm font-medium text-ink-900">Work email</label>
+            <input id="wp-email" name="email" type="email" required autocomplete="email"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-ink-900 shadow-sm focus:border-ink-900" />
+          </div>
+        </div>
+        <div>
+          <label for="wp-company" class="block text-sm font-medium text-ink-900">
+            Company <span class="font-normal text-ink-500">(optional)</span>
+          </label>
+          <input id="wp-company" name="company" type="text" autocomplete="organization"
+            class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-ink-900 shadow-sm focus:border-ink-900" />
+        </div>
+        <div class="absolute left-[-9999px]" aria-hidden="true">
+          <label for="wp-company-website">Company website</label>
+          <input id="wp-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit"
+            class="inline-flex items-center justify-center rounded-lg bg-ink-900 px-6 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-60">
+            Get the whitepaper
+          </button>
+          <p id="wp-status" role="status" aria-live="polite" class="text-sm"></p>
+        </div>
+      </form>
+
+      <div id="wp-download" class="mt-6 hidden">
+        <a href={pdf} class="btn-primary" download>Download the whitepaper (PDF)</a>
+        <p class="mt-3 text-sm text-ink-500">Thanks. Questions about any result in it? Email tim@aitecxo.com or book a call below.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb-16 md:pb-24">
+    <CTA title="Want these numbers for your own agents?" text="The Agent Governance Assessment measures what your agents do when a task invites harm, in one week, with the transcript behind every row." />
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('wp-form') as HTMLFormElement | null;
+  const status = document.getElementById('wp-status');
+  const download = document.getElementById('wp-download');
+
+  function setStatus(message: string, ok: boolean) {
+    if (!status) return;
+    status.textContent = message;
+    status.className = `text-sm ${ok ? 'text-green-700' : 'text-red-700'}`;
+  }
+  function reveal() {
+    form?.classList.add('hidden');
+    download?.classList.remove('hidden');
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const api = form.dataset.api?.trim();
+    const data = new FormData(form);
+    if (((data.get('company_website') as string) || '').length > 0) { reveal(); return; }
+
+    const name = ((data.get('name') as string) || '').trim();
+    const email = ((data.get('email') as string) || '').trim();
+    const company = ((data.get('company') as string) || '').trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('Please enter your name and a valid email.', false);
+      return;
+    }
+    if (!api) { setStatus('Downloads are offline right now. Please email hello@aitecxo.com.', false); return; }
+
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (button) button.disabled = true;
+    setStatus('Sending…', true);
+    try {
+      const res = await fetch(api, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          message: '[Whitepaper download] Controls Outside the Model (v1.0, Dec 2026)',
+          company_website: '',
+        }),
+      });
+      if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      setStatus('', true);
+      reveal();
+    } catch {
+      setStatus('Something went wrong. Please email hello@aitecxo.com and we will send it.', false);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>
