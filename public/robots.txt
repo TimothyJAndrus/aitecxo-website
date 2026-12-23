@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /papers/r/
 
 Sitemap: https://aitecxo.com/sitemap-index.xml
