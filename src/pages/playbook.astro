@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CTA from '../components/CTA.astro';
+
+const pdf = '/papers/AITeCXO-Agent-Implementation-Playbook.pdf';
+
+const phases = [
+  { n: '1', t: 'Pick the work', d: 'Break a workflow into tasks and score each one on volume, effort, reversibility, verifiability, judgment, and who controls the input. Decide what to automate, what to assist, and what to leave alone.' },
+  { n: '2', t: 'Write the agent\u2019s job', d: 'A one-page charter per agent: inputs, tools, what it may do alone, what it must ask, what it can never do, and the decisions it must disclose.' },
+  { n: '3', t: 'Build the control layer', d: 'Identity, scoped short-lived credentials, an action gate with human approval, data masking, tool supply-chain checks, spend limits, a sandbox, and an audit trail. Each one outside the model.' },
+  { n: '4', t: 'Measure before launch', d: 'An evaluation set built from your own case history, traps where the shallow check passes and the deep one fails, and grading on the trace, not the summary.' },
+  { n: '5', t: 'Launch in stages', d: 'Shadow, then assist, then supervised autonomy, with written criteria for moving up and for moving back.' },
+  { n: '6', t: 'Operate it', d: 'An owner, a runbook, cost per task, a monthly review, an approver quiz, and a rerun every time the model or a tool changes.' },
+];
+---
+
+<BaseLayout
+  title="Agent Implementation Playbook"
+  description="A free playbook for taking a real workflow to a governed AI agent: pick the work, write the agent's job, build the controls, measure, launch in stages, and operate it."
+>
+  <PageHeader
+    eyebrow="Free playbook"
+    title="From workflow to governed agent"
+    intro="How we take a real team's work to an AI agent the business can trust, measure, and answer for. Six phases, the controls behind them, and the numbers we measured. 14 pages, no email required."
+  />
+
+  <div class="mx-auto max-w-3xl px-4 py-16 md:py-24">
+    <a href={pdf} class="btn-primary" download>Download the playbook (PDF)</a>
+
+    <p class="mt-10 text-lg text-ink-700">
+      Most agent projects fail before any code is written: they point an agent at a whole job instead of the tasks
+      inside it, and they put the rules in the prompt instead of in the access the agent is given. This playbook is
+      the method we use to avoid both. It does not depend on a particular model, cloud, or framework.
+    </p>
+
+    <ol class="mt-10 space-y-6">
+      {
+        phases.map((p) => (
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-ink-900 text-sm font-semibold text-white">{p.n}</span>
+            <div>
+              <h2 class="text-xl font-semibold text-ink-900">{p.t}</h2>
+              <p class="mt-1 text-ink-500">{p.d}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-10 text-ink-500">
+      Also inside: a worked example from a dental group's insurance denial queue, how the controls map to any vendor's
+      stack, how we run a governed team of worker agents, a 90-day plan, and seven ways these projects go wrong. Every
+      measurement is reproducible from our{' '}
+      <a class="link" href="https://github.com/TimothyJAndrus" rel="noopener" target="_blank">open-source repositories</a>,
+      misses included.
+    </p>
+
+    <a href={pdf} class="btn-secondary mt-10" download>Download the playbook (PDF)</a>
+  </div>
+
+  <div class="pb-16 md:pb-24">
+    <CTA title="Want help with the first workflow?" text="Book a free 30 minutes. Bring a list of what your agents can reach, and we will tell you which failures to test first." />
+  </div>
+</BaseLayout>
